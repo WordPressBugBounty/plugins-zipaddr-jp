@@ -52,6 +52,7 @@ function zipaddr_conf(){
 		$title[10]="htmlの動的生成（1:有効）";
 		$title[11]="オウンコード設定パラメータ";
 		$title[12]="無条件挿入（;区切でurlのkeyword）";
+		$title[13]="ブラGet可否オプション";
 		$comnt= array();
 		$comnt[1]= "縦";
 		$comnt[2]= "横";
@@ -85,6 +86,9 @@ function zipaddr_conf(){
 		$ky2= explode("_", "_1");
 		$serct= array();                          // sys_gide
 		for( $j=0;$j<count($ky2);$j++ ){$serct[$j]= ($ky2[$j] == $sys_gide) ?  "checked " : "";} //利用サイト_radio
+		$ky3= explode("_", "_1");
+		$sebct= array();                          // sys_bura
+		for( $j=0;$j<count($ky3);$j++ ){$sebct[$j]= ($ky3[$j] == $sys_bura) ?  "checked " : "";} //利用サイト_radio
 		$param= str_replace("|", ",", $sys_parm);
 		$token= zipaddr_jp_str();                 // token
 ?>
@@ -139,6 +143,12 @@ SF:&nbsp;<input type="text" name="sys_sfon" size="5" maxlength="4" value="<?php 
     </tr>
     <tr><td bgcolor="#f3f3f3"><?php echo esc_html($title[12]) ?></td>
         <td><input type="text" name="sys_drct" size="25" maxlength="50" value="<?php echo esc_html($sys_drct) ?>" placeholder="<?php echo esc_html($rei) ?>/contact" /></td>
+    </tr>
+    <tr><td bgcolor="#f3f3f3"><?php echo esc_html($title[13]) ?></td>
+<td>
+<label><input name="sys_bura" id="sys_bura_1" type="radio" value=""  <?php echo esc_html($sebct[0]) ?>/>採用（default）</label><br />
+<label><input name="sys_bura" id="sys_bura_2" type="radio" value="1" <?php echo esc_html($sebct[1]) ?>/>阻止</label><br />
+</td>
     </tr>
 </table>
 <br />

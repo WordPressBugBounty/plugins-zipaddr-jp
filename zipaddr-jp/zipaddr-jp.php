@@ -4,23 +4,28 @@ if( !defined('ABSPATH') ) exit;
 Plugin Name: zipaddr-jp
 Plugin URI: https://zipaddr2.com/wordpress/
 Description: The input convert an address from a zip code automatically.
-Version: 1.45
+Version: 1.46
 Author: Tatsuro, Terunuma
 Author URI: https://pierre-soft.com/
 License: GPLv2 or later
 */
 define('ZIPADDR_JP_PLUGIN_DIR', plugin_dir_path(__FILE__)); // /myplugin/
 define('ZIPADDR_JP_PLUGIN_URL',plugins_url( '', __FILE__));
-define('ZIPADDR_JP_VERS',  '1.45');
+define('ZIPADDR_JP_VERS',  '1.46');
 define('ZIPADDR_JP_KEYS',  'zipaddr-config');
 define('ZIPADDR_JP_SYS',   'sys_');
 define('ZIPADDR_JP_COM',   'https://zipaddr.com/');
 define('ZIPADDR_JP_2COM',  'https://zipaddr2.com/');
 define('ZIPADDR_JP_GIT',   'https://zipaddr.github.io/');
+define('ZIPADDR_JP_BRA',   'https://browsjp.com/');
 define('ZIPADDR_JP_DEFINE','zipaddr_define');
 define('ZIPADDR_JP_MEI',   plugin_basename(dirname(__FILE__)));
-define('ZIPADDR_JP_FILE1', str_replace("/".ZIPADDR_JP_MEI."/","",ZIPADDR_JP_PLUGIN_DIR)."/zipaddr_define.txt"); //��
-define('ZIPADDR_JP_FILE2', ZIPADDR_JP_PLUGIN_DIR."include/zipaddrjp_define.php"); //�V
+define('ZIPADDR_JP_FILE1', str_replace("/".ZIPADDR_JP_MEI."/","",ZIPADDR_JP_PLUGIN_DIR)."/zipaddr_define.txt"); //旧
+define('ZIPADDR_JP_FILE2', ZIPADDR_JP_PLUGIN_DIR."include/zipaddrjp_define.php"); //新
+define('ZIPADDR_JP_GET',   '<button id="brows-get" type="button" onclick="Brw.gt()" class="browsjp">ブラGet（データ挿入）</button>');
+define('ZIPADDR_JP_DAT',   '<button id="brows-dat" type="button" onclick="Brw.da()" class="browsjp">初回Data登録</button>');
+define('ZIPADDR_JP_BURM',  '<button type="button" onclick="Brw.yu()" class="browsjp">ブラGetとは</button>');
+define('ZIPADDR_JP_BURA',  '<script id="brows-btn" src="https://zipaddr.github.io/browsget.js" charset="UTF-8"></script>');
 
 	$zipaddr_jp_plugin="";
 	$zipaddr_jp_keywd= "usces_";
@@ -41,7 +46,7 @@ if( is_admin() ){                                 // admin
 	define( 'ZIPADDR_JP_IDENT', '2');
 	require_once ZIPADDR_JP_PLUGIN_DIR.'admin.php';
 	add_action('admin_menu', 'zipaddr_admin_menu');
-	if( function_exists('register_uninstall_hook') ) {register_uninstall_hook( __FILE__, 'zipaddr_uninstall' );} // uninstall�ďo��
+	if( function_exists('register_uninstall_hook') ) {register_uninstall_hook( __FILE__, 'zipaddr_uninstall' );} // uninstall呼出し
 }
 else {                                            // user
 	define( 'ZIPADDR_JP_IDENT', '1');
@@ -65,5 +70,5 @@ if(typeof Zip.welorder==='function'){
 	if( $zipaddr_jp_wk0!==false ) {$script= str_replace($zipaddr_jp_keywd1, $addon.$zipaddr_jp_keywd1, $script);}
 	return $script;
 }
-function zipaddr_uninstall() {delete_option(ZIPADDR_JP_DEFINE);} // uninstall����
+function zipaddr_uninstall() {delete_option(ZIPADDR_JP_DEFINE);} // uninstall処理
 ?>

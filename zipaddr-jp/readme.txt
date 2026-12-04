@@ -3,8 +3,8 @@ Contributors: ta_terunuma
 Donate link: https://zipaddr2.com/wordpress/
 Tags: zipaddr, zip, address, ajax, cross-domain
 Requires at least: 3.7
-Tested up to: 7.0
-Stable tag: 1.45
+Tested up to: 7.1
+Stable tag: 1.46
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ Nothing in particular.
 1. https://zipaddr2.com/wordpress/popup.png
 
 == Changelog ==
+= 1.46 =
+We have made improvements to automatically install Bura-Get.
+
 = 1.45 =
 We have reviewed the source code.
 

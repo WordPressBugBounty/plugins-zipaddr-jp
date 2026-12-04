@@ -137,6 +137,58 @@ else if( $sys_site == "5" ) $uls= ZIPADDR_JP_GIT. 'zipaddra.js';
 		$sys_parm= str_replace("|", ",", $sys_parm);
 		if( !empty($sys_parm) ) $js.= '<input type="hidden" name="zipaddr_param" id="zipaddr_param" value="'.$sys_parm.'">';
 //	}
+//ブラget設定（$outputをモディファイする）********
+	if( $sys_bura != "1" ){                       // set ブラget
+			if( $sid==1 || $sid==2 || $sid==11 ){ // cf7/mwwp/smf
+				$formkey= zipaddr_jp_formkey($output);
+				if( $formkey != "" ){
+					require_once ZIPADDR_JP_PLUGIN_DIR.'forms.php';
+					$output= zipaddr_jp_forms($output,$formkey); // 変換処理
+			}	}
+			else
+			if( $sid==4 ){                        // NinjaForms
+				add_action('wp_enqueue_scripts', 'zipaddr_jp_brastl'); // ブラGet_style
+				add_action('wp_enqueue_scripts', 'zipaddr_jp_ninja');  // ninja追加
+				add_action('wp_enqueue_scripts', 'zipaddr_jp_braget'); // browsget追加
+			}
+			else
+			if( $sid==6 ){                        // WPForms
+				add_action('wp_enqueue_scripts', 'zipaddr_jp_wpforms');// WPForms追加
+				add_action('wp_enqueue_scripts', 'zipaddr_jp_braget'); // browsget追加
+			}
+			else
+			if( $sid==8 &&  empty($woocmk) ){     // クラシック版、zipaddr部分は$jsを生かす
+				$keyb= "<h3>請求先情報の詳細</h3>";
+$bra=  ZIPADDR_JP_BURA;
+$bra.='<input type="hidden" id="browsjp_param" value="0:billing_last_name,1:billing_first_name,54:billing_postcode,4:billing_state,6:billing_city,';
+$bra.='7:billing_address_1,8:billing_email,9:billing_phone">';
+				$output= str_replace($keyb, $keyb.$bra, $output);
+			}
+			else
+			if( $sid==8 && !empty($woocmk) ){     // BLOCK版
+				add_action('wp_enqueue_scripts', 'zipaddr_jp_wooblk'); // woo_BLOCK版追加
+				add_action('wp_enqueue_scripts', 'zipaddr_jp_braget'); // browsget追加
+				define('ZIPADDR_JP_URL', $uls);   // 参照用
+				add_action('wp_enqueue_scripts', 'zipaddr_jp_scripts'); // zipaddr(従来)
+			}
+			else
+			if( $sid==10 ){                       // MailformPro
+				$formkey= 'id="mailformpro"';
+				require_once ZIPADDR_JP_PLUGIN_DIR.'forms.php';
+				$output= zipaddr_jp_forms($output,$formkey); // 変換処理
+			}
+//			else
+//			if( $sid==14 ){                       // booking-package
+//				add_action('wp_enqueue_scripts', 'zipaddr_jp_brastl'); // ブラGet_style
+//				add_action('wp_enqueue_scripts', 'zipaddr_jp_braget'); // browsget追加
+//				$bra= ZIPADDR_JP_GET ."、". ZIPADDR_JP_DAT;
+//				$bra = zipaddr_jp_tagset($bra,"div");
+//				$bra.= zipaddr_jp_tagset("　","div");
+//				$ppppp= '<div id="booking-package_myBookingDetails"'; // 設置位置
+//				$output= str_replace($ppppp, $bra.$ppppp, $output);
+//			}
+	}
+//ブラget設定終わり
 	if( !empty($opt) || $ninjaf!==false || $visufb!==false ) {$ans= $output.$js;} //Ninja Forms、Visual Forms Builder
 	else
 	if( !empty($sys_drct) ){                      // 無条件挿入
@@ -148,18 +200,42 @@ else if( $sys_site == "5" ) $uls= ZIPADDR_JP_GIT. 'zipaddra.js';
 		}
 	}
 	else
-	if( !empty($woocmk) ){
-		$ans= $output;
-		define('ZIPADDR_JP_URL', $uls);           // 参照用
-		add_action('wp_enqueue_scripts', 'zipaddr_jp_scripts');
-	}
-	else
-		$ans= str_ireplace("<form", $js."<form", $output);
+		$ans= str_ireplace("<form", $js."\n<form", $output);
 	return $ans;
 }
-function zipaddr_jp_scripts(){
+function zipaddr_jp_formkey($output){
+	$fkeyc= "_wpcf7_version";                     // Contact Form 7
+	$fkeym= "mw_wp_form";                         // MW WP Form
+	$fkeys= '<div class="smf-form';               // snowmonkeyform
+	$res= "";
+	if( empty($res) ) {$formkey=$fkeyc; $res=strstr($output,$formkey);} // キーワードチェック
+	if( empty($res) ) {$formkey=$fkeym; $res=strstr($output,$formkey);}
+	if( empty($res) ) {$formkey=$fkeys; $res=strstr($output,$formkey);}
+	if( empty($res) )  $formkey="";
+	return $formkey;
+}
+function zipaddr_jp_tagset($data,$tag){
+	$ans= "<".$tag.">".$data."</".$tag.">";       // <tag>xxxxx</tag>
+	return $ans;
+}
+function zipaddr_jp_scripts(){                    // woocommerce_classic版
 	wp_enqueue_script('zipaddr-jp-blk', ZIPADDR_JP_URL, array(),get_bloginfo('version'),array('in_footer' => true) );
-	wp_enqueue_script('zipaddr-jp-st2', ZIPADDR_JP_GIT.'browsjp_zipaddr.js',array(),'1.4',  array('in_footer' => true) );
-	wp_enqueue_script('zipaddr-jp-st3', ZIPADDR_JP_GIT.'woocommerce.js',array(),'1.6',  array('in_footer' => true) );
+	wp_enqueue_script('zipaddr-jp-st2', ZIPADDR_JP_GIT.'woocommerce.js',array(),'1.n',  array('in_footer' => true) );
+	wp_enqueue_script('zipaddr-jp-st3', ZIPADDR_JP_GIT.'browsjp_zipaddr.js',array(),'1.4',  array('in_footer' => true) );
+}
+function zipaddr_jp_wooblk(){                     // woocommerce_BLOCK版
+	wp_enqueue_script('zipaddr-jp-sx1',ZIPADDR_JP_GIT.'browsjp_woo.js',array(),'1.1',   array('in_footer' => true));
+}
+function zipaddr_jp_ninja(){                      // NinjaFormsモジュール
+	wp_enqueue_script('zipaddr-jp-nj1',ZIPADDR_JP_GIT.'ninja_brows.js',array(),'1.8',   array('in_footer' => true));
+}
+function zipaddr_jp_wpforms(){                      // WPFormsモジュール
+	wp_enqueue_script('zipaddr-jp-wp1',ZIPADDR_JP_GIT.'wpforms_brows.js',array(),'1.4', array('in_footer' => true));
+}
+function zipaddr_jp_braget(){                     // ブラGetモジュール
+	wp_enqueue_script('zipaddr-jp-bg1',ZIPADDR_JP_GIT.'browsget.js',array(),get_bloginfo('version'),array('in_footer' => true));
+}
+function zipaddr_jp_brastl(){                     // ブラGet_style
+	wp_enqueue_style('zipaddr-jp_stl1',ZIPADDR_JP_GIT."browsbtn.css",array(),"1.0");
 }
 ?>

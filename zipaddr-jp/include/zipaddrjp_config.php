@@ -19,7 +19,7 @@ if( !defined('ABSPATH') ) exit;
 
 function zipaddr_jp_fld(){
 	return array("site", "keta", "tate", "yoko", "pfon", "sfon", "focs", "syid", "deli",
-		"parm", "plce", "drct", "dyna", "gide");
+		"parm", "plce", "drct", "dyna", "gide", "bura");
 }
 function zipaddr_jp_str($leng=16){
 	$ans= null;
