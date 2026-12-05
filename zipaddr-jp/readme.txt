@@ -4,7 +4,7 @@ Donate link: https://zipaddr2.com/wordpress/
 Tags: zipaddr, zip, address, ajax, cross-domain
 Requires at least: 3.7
 Tested up to: 7.1
-Stable tag: 1.47
+Stable tag: 1.48
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ Nothing in particular.
 1. https://zipaddr2.com/wordpress/popup.png
 
 == Changelog ==
+= 1.48 =
+We have reviewed the source code.
+
 = 1.47 =
 We have reviewed the source code.
 
