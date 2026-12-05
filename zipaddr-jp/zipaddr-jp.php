@@ -4,7 +4,7 @@ if( !defined('ABSPATH') ) exit;
 Plugin Name: zipaddr-jp
 Plugin URI: https://zipaddr2.com/wordpress/
 Description: The input convert an address from a zip code automatically.
-Version: 1.46
+Version: 1.47
 Author: Tatsuro, Terunuma
 Author URI: https://pierre-soft.com/
 License: GPLv2 or later

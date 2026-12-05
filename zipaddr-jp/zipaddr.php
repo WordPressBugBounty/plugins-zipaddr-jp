@@ -138,11 +138,12 @@ else if( $sys_site == "5" ) $uls= ZIPADDR_JP_GIT. 'zipaddra.js';
 		if( !empty($sys_parm) ) $js.= '<input type="hidden" name="zipaddr_param" id="zipaddr_param" value="'.$sys_parm.'">';
 //	}
 //ブラget設定（$outputをモディファイする）********
+	$sys_bura= "1";
 	if( $sys_bura != "1" ){                       // set ブラget
 			if( $sid==1 || $sid==2 || $sid==11 ){ // cf7/mwwp/smf
 				$formkey= zipaddr_jp_formkey($output);
 				if( $formkey != "" ){
-					require_once ZIPADDR_JP_PLUGIN_DIR.'forms.php';
+//					require_once ZIPADDR_JP_PLUGIN_DIR.'forms.php';
 					$output= zipaddr_jp_forms($output,$formkey); // 変換処理
 			}	}
 			else
@@ -174,7 +175,7 @@ $bra.='7:billing_address_1,8:billing_email,9:billing_phone">';
 			else
 			if( $sid==10 ){                       // MailformPro
 				$formkey= 'id="mailformpro"';
-				require_once ZIPADDR_JP_PLUGIN_DIR.'forms.php';
+//				require_once ZIPADDR_JP_PLUGIN_DIR.'forms.php';
 				$output= zipaddr_jp_forms($output,$formkey); // 変換処理
 			}
 //			else
